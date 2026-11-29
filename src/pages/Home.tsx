@@ -37,6 +37,8 @@ import {
   getIdent,
 } from "../utils/flightMapper";
 
+const cachedFlightsKey = "tripItFlights";
+
 const millisecondsUntilTime = (timeIn: Date) => {
   return timeIn.getTime() - new Date().getTime();
 };
@@ -109,12 +111,24 @@ const Home: React.FC = () => {
     incomingFlightAwareStatusesRef.current = incomingFlightAwareStatuses;
   });
 
+  const showCachedFlights = () => {
+    const cachedFlights = localStorage.getItem(cachedFlightsKey);
+    if (cachedFlights !== null) {
+      setDisplayFlights(
+        (JSON.parse(cachedFlights) as Array<FlightStatus>).map(
+          mapTripItToDisplayFlight,
+        ),
+      );
+    }
+  };
+
   const getFlightsFunction = async () => {
     const newFlights = (await API.get(
       "tripItFlightsAdapter",
       "/tripit/flights/all",
       {},
     )) as Array<FlightStatus>;
+    localStorage.setItem(cachedFlightsKey, JSON.stringify(newFlights));
 
     // Map all TripIt flights to DisplayFlight
     const mapped = newFlights.map(mapTripItToDisplayFlight);
@@ -251,6 +265,7 @@ const Home: React.FC = () => {
   };
 
   const setupDataRequests = async () => {
+    showCachedFlights();
     const mapped = await getFlightsFunction();
     await updateFlightAwareStatuses(mapped);
 
