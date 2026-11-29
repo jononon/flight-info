@@ -1,5 +1,9 @@
 import got from 'got';
 import { SSMClient, GetParametersCommand } from "@aws-sdk/client-ssm";
+import { S3Client, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+
+const s3Client = new S3Client();
+const cacheKey = "tripit-flights.json";
 
 const client = new SSMClient();
 const command = new GetParametersCommand({
@@ -54,6 +58,15 @@ function extractAirObjects(tripItData) {
  */
 const handler = async (event) => {
     console.log(`EVENT: ${JSON.stringify(event)}`);
+
+    if (event.pathParameters.objectId === "cached") {
+      const cachedObject = await s3Client.send(new GetObjectCommand({
+        Bucket: process.env.CACHE_BUCKET,
+        Key: cacheKey
+      }));
+
+      return response(await cachedObject.Body.transformToString());
+    }
 
     const [data, pastData] = await Promise.all([
       tripItClient.get('list/object/type/air?format=json').json(),
@@ -111,14 +124,27 @@ const handler = async (event) => {
 
     console.log(filteredSegments);
 
-    return {
-      statusCode: 200,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "*"
-      }, 
-      body: JSON.stringify(filteredSegments),
-    };
+    const body = JSON.stringify(filteredSegments);
+
+    await s3Client.send(new PutObjectCommand({
+      Bucket: process.env.CACHE_BUCKET,
+      Key: cacheKey,
+      Body: body,
+      ContentType: "application/json"
+    }));
+
+    return response(body);
 };
+
+function response(body) {
+  return {
+    statusCode: 200,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Headers": "*"
+    },
+    body: body,
+  };
+}
 
 export {handler};

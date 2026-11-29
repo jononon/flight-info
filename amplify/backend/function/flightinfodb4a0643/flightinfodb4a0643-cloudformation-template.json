@@ -73,6 +73,9 @@
             "REGION": {
               "Ref": "AWS::Region"
             },
+            "CACHE_BUCKET": {
+              "Ref": "TripItCacheBucket"
+            },
             "tripit_username": {
               "Fn::Join": [
                 "",
@@ -211,6 +214,38 @@
           ]
         }
       }
+    },
+    "TripItCacheBucket": {
+      "Type": "AWS::S3::Bucket"
+    },
+    "TripItCachePolicy": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyName": "tripit-cache-policy",
+        "Roles": [
+          {
+            "Ref": "LambdaExecutionRole"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:PutObject"
+              ],
+              "Resource": {
+                "Fn::Sub": "${TripItCacheBucket.Arn}/*"
+              }
+            }
+          ]
+        }
+      },
+      "DependsOn": [
+        "LambdaExecutionRole"
+      ]
     },
     "AmplifyFunctionSecretsPolicy": {
       "Type": "AWS::IAM::Policy",
