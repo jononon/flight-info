@@ -27,11 +27,16 @@
           "deploymentBucketName": "amplify-flightinfo-dev-115417-deployment",
           "s3Key": "amplify-builds/flightAwareMap-7865735a737934523176-build.zip",
           "secretsPathAmplifyAppId": "d39o3gpxqsp5wq"
+        },
+        "flightMcp": {
+          "deploymentBucketName": "amplify-flightinfo-dev-115417-deployment",
+          "s3Key": "amplify-builds/flightMcp-6b3136552f494a424947-build.zip"
         }
       },
       "api": {
         "tripItFlightsAdapter": {},
-        "flightAwareAdapter": {}
+        "flightAwareAdapter": {},
+        "flightMcpAdapter": {}
       }
     }
   }
