@@ -5,6 +5,11 @@ export type AmplifyDependentResourcesAttributes = {
       "ApiName": "string",
       "RootUrl": "string"
     },
+    "flightMcpAdapter": {
+      "ApiId": "string",
+      "ApiName": "string",
+      "RootUrl": "string"
+    },
     "tripItFlightsAdapter": {
       "ApiId": "string",
       "ApiName": "string",
@@ -20,6 +25,13 @@ export type AmplifyDependentResourcesAttributes = {
       "Region": "string"
     },
     "flightAwareMap": {
+      "Arn": "string",
+      "LambdaExecutionRole": "string",
+      "LambdaExecutionRoleArn": "string",
+      "Name": "string",
+      "Region": "string"
+    },
+    "flightMcp": {
       "Arn": "string",
       "LambdaExecutionRole": "string",
       "LambdaExecutionRoleArn": "string",

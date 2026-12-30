@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "paths": {
+    "/mcp": {
+      "name": "/mcp",
+      "lambdaFunction": "flightMcp",
+      "permissions": {
+        "setting": "open"
+      }
+    }
+  }
+}
