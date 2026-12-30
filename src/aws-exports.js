@@ -10,6 +10,11 @@ const awsmobile = {
             "region": "us-east-1"
         },
         {
+            "name": "flightMcpAdapter",
+            "endpoint": "https://yhedm6yip1.execute-api.us-east-1.amazonaws.com/dev",
+            "region": "us-east-1"
+        },
+        {
             "name": "tripItFlightsAdapter",
             "endpoint": "https://2fd2lzqzzi.execute-api.us-east-1.amazonaws.com/dev",
             "region": "us-east-1"
