@@ -22,6 +22,20 @@
       "providerPlugin": "awscloudformation",
       "service": "API Gateway"
     },
+    "flightMcpAdapter": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "flightMcp"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
     "tripItFlightsAdapter": {
       "dependsOn": [
         {
@@ -45,6 +59,11 @@
       "service": "Lambda"
     },
     "flightAwareMap": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "flightMcp": {
       "build": true,
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
@@ -102,6 +121,22 @@
         {
           "category": "function",
           "resourceName": "flightAwareMap"
+        }
+      ]
+    },
+    "AMPLIFY_function_flightMcp_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "flightMcp"
+        }
+      ]
+    },
+    "AMPLIFY_function_flightMcp_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "flightMcp"
         }
       ]
     },
